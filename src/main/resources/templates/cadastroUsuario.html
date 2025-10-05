@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Novo Usuário</title>
+</head>
+<body>
+    <h1>Novo Usuário</h1>
+    <form th:action="@{/usuarios}" th:object="${usuario}" method="post">
+        <label>Nome:</label>
+        <input type="text" th:field="*{nome}" required />
+        <div th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></div>
+        <br/>
+        <label>E-mail:</label>
+        <input type="email" th:field="*{email}" required />
+        <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+        <br/>
+        <button type="submit">Salvar</button>
+    </form>
+</body>
+</html>

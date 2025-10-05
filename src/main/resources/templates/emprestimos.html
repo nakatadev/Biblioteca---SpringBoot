@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Empréstimos</title>
+    <link rel="stylesheet" type="text/css" href="/static/style.css">
+</head>
+<body>
+    <h1>Gerenciar Empréstimos</h1>
+
+    <h2>Registrar Empréstimo</h2>
+    <form action="#" th:action="@{/emprestimos}" method="post">
+        <label for="livroId">Livro:</label>
+        <select id="livroId" name="livroId" required>
+            <option th:each="livro : ${livros}" 
+                    th:value="${livro.id}" 
+                    th:text="${livro.titulo}">Livro</option>
+        </select>
+        
+        <label for="usuario">Usuário:</label>
+        <input type="text" id="usuario" name="usuario" required>
+
+        <label>Usuário:</label>
+        <select th:field="*{usuario}" required>
+            <option th:each="usuario : ${usuarios}" th:value="${usuario.id}" th:text="${usuario.nome}"></option>
+        </select>
+        <button type="submit">Registrar Empréstimo</button>
+    </form>
+
+    <h2>Empréstimos Ativos</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Livro</th>
+                <th>Usuário</th>
+                <th>Data de Retirada</th>
+                <th>Data Prevista para Devolução</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="emprestimo : ${emprestimos}">
+                <td th:text="${emprestimo.id}"></td>
+                <td th:text="${emprestimo.livro.titulo}"></td>
+                <td th:text="${emprestimo.usuario}"></td>
+                <td th:text="${#dates.format(emprestimo.dataRetirada, 'dd/MM/yyyy')}"></td>
+                <td th:text="${#dates.format(emprestimo.dataPrevistaDevolucao, 'dd/MM/yyyy')}"></td>
+                <td>
+                    <form action="#" th:action="@{/emprestimos/devolver/{id}(id=${emprestimo.id})}" method="post">
+                        <button type="submit">Devolver</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
